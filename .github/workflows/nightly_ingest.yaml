@@ -27,6 +27,6 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run ingest
         env:
-          SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: python main.py
