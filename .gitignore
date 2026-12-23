@@ -24,3 +24,7 @@ vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 
 log.txt
+
+# data ingest
+/data-ingest/__pycache__
+/data-ingest/.venv
