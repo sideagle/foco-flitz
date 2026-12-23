@@ -8,7 +8,6 @@ from transform import build_slug_lookup, build_sightings
 IGNORE_STATIONS = ['Farmstand', 'Farmstand North', 'Deli'] # these stations have toppings and sauces, nothing worth tracking
 EXPECTED_MEALS = {"Breakfast", "Lunch", "Dinner"}
 
-
 # prevent script from running if file is imported as a module
 def main():
     # establish db connection and pull aliases
