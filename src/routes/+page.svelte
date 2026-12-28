@@ -31,19 +31,21 @@
 </script>
 
 <svelte:window onmousemove={handleMouseMove} onmouseleave={handleMouseLeave} />
-<div class="bg-blue-200 relative w-screen h-dvh overflow-hidden select-none">
+<div
+  class="bg-linear-to-t from-cyan-200 to-blue-300 relative w-screen h-dvh overflow-hidden select-none"
+>
   <div
     class="absolute w-full top-[20%] left-1/2 -translate-x-1/2 z-40 flex flex-col justify-between items-center md:top-[4%]"
   >
     <img src={logo} class="w-[90vw] md:w-md" alt="foco logo on stamp" />
     <Button.Root
-      class="py-3 relative -top-6.25 px-4 w-40 select-none active:opacity-100 border-green-700 bg-green-500 text-blue-200 border-2 font-bold rounded-3xl opacity-80 transition-opacity hover:opacity-100 cursor-pointer"
+      class="py-3 relative -top-6.25 px-4 w-40 select-none active:opacity-100 border-green-700 bg-green-600 text-blue-200 border-2 font-bold rounded-3xl opacity-90 transition-opacity hover:opacity-100 cursor-pointer"
       style="font-family: 'Jua';"
     >
       GET STARTED
     </Button.Root>
     <Button.Root
-      class="py-3 relative px-4 w-40 -top-6.25 mt-5 select-none active:opacity-100 border-green-700 text-green-500 border-2 font-bold rounded-3xl opacity-80 transition-opacity hover:opacity-100 cursor-pointer"
+      class="py-3 relative px-4 w-40 -top-6.25 mt-7 select-none active:opacity-100 border-green-700 text-green-600 border-2 font-bold rounded-3xl opacity-90 transition-opacity hover:opacity-100 cursor-pointer"
       style="font-family: 'Jua';"
     >
       SIGN IN
