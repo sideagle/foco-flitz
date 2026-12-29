@@ -1,6 +1,6 @@
 <script>
   // @ts-nocheck
-  import { Button } from "bits-ui";
+  import Button from "#lib/components/Button.svelte";
   import foco from "#lib/assets/foco-muted.webp";
   import clouds from "#lib/assets/clouds.webp";
   import close_trees_left from "#lib/assets/close_trees_left.webp";
@@ -30,6 +30,12 @@
   function handleMouseLeave() {
     coords.target = { x: 0, y: 0 };
   }
+
+  const createParallaxMotion = (x, y) =>
+    `translate3d(${coords.current.x * x}px, ${coords.current.y * y}px, 0)`;
+
+  const layerBaseClasses =
+    "absolute max-w-none pointer-events-none select-none";
 </script>
 
 <svelte:window onmousemove={handleMouseMove} onmouseleave={handleMouseLeave} />
@@ -39,19 +45,16 @@
   <div
     class="absolute w-full top-[10%] left-1/2 -translate-x-1/2 z-40 flex flex-col justify-between items-center md:top-[4%]"
   >
-    <img src={logo} class="w-[90vw] sm:w-md" alt="foco logo on stamp" />
-    <Button.Root
-      class="py-3 relative -top-6.25 px-4 w-40 select-none active:opacity-100 border-green-700 bg-[#1B6B4A] text-blue-200 border-2 font-bold rounded-3xl opacity-90 transition-opacity hover:opacity-100 cursor-pointer"
-      style="font-family: 'Jua';"
-    >
-      GET STARTED
-    </Button.Root>
-    <Button.Root
-      class="py-3 relative px-4 w-40 -top-6.25 mt-7 select-none active:opacity-100 bg-[#FFFFFFCC] border-green-700 text-[#1B6B4A] border-2 font-bold rounded-3xl opacity-90 transition-opacity hover:opacity-100 cursor-pointer"
-      style="font-family: 'Jua';"
-    >
+    <img
+      src={logo}
+      draggable="false"
+      class="w-[90vw] sm:w-md"
+      alt="foco flitz logo"
+    />
+    <Button class="-top-6.25 select-none">GET STARTED</Button>
+    <Button variant="outline" class="-top-6.25 mt-7 select-none">
       SIGN IN
-    </Button.Root>
+    </Button>
   </div>
 
   <!-- Ground: anchored directly to the bottom edge -->
@@ -60,9 +63,8 @@
     alt=""
     aria-hidden="true"
     draggable="false"
-    class="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[130%] max-w-none md:w-[110%] h-[22vh] pointer-events-none"
-    style:transform="translate3d({coords.current.x * 50}px, {coords.current.y *
-      18}px, 0)"
+    class="{layerBaseClasses} -bottom-10 left-1/2 -translate-x-1/2 w-[130%] md:w-[110%] h-[22vh]"
+    style:transform={createParallaxMotion(50, 18)}
   />
 
   <!-- Shared Building + Clouds Anchor Wrapper -->
@@ -75,9 +77,8 @@
       alt=""
       aria-hidden="true"
       draggable="false"
-      class="absolute bottom-[87%] left-[48%] -translate-x-1/2 w-[185%] md:w-[150%] max-w-none pointer-events-none"
-      style:transform="translate3d({coords.current.x * -14}px, {coords.current
-        .y * -8}px, 0)"
+      class="{layerBaseClasses} bottom-[87%] left-[48%] -translate-x-1/2 w-[185%] md:w-[150%]"
+      style:transform={createParallaxMotion(-14, -8)}
     />
 
     <!-- Foco: defines the height of the wrapper -->
@@ -86,8 +87,7 @@
       alt="foco"
       draggable="false"
       class="relative z-10 w-full h-auto pointer-events-none"
-      style:transform="translate3d({coords.current.x * 24}px, {coords.current
-        .y * 10}px, 0)"
+      style:transform={createParallaxMotion(24, 10)}
     />
   </div>
 
@@ -97,9 +97,8 @@
     alt=""
     aria-hidden="true"
     draggable="false"
-    class="absolute bottom-[6vh] right-[calc(50%+12vw)] md:right-[calc(50%+14vw)] z-20 h-[42vh] md:h-[54vh] w-auto max-w-none pointer-events-none"
-    style:transform="translate3d({coords.current.x * 50}px, {coords.current.y *
-      18}px, 0)"
+    class="{layerBaseClasses} bottom-[9vh] sm:bottom-[7vh] right-[calc(50%+15vw)] md:right-[calc(50%+14vw)] z-20 h-[35vh] md:h-[54vh] w-auto"
+    style:transform={createParallaxMotion(50, 18)}
   />
 
   <!-- Far Trees Right: inner edge locked 14vw right of center -->
@@ -108,9 +107,8 @@
     alt=""
     aria-hidden="true"
     draggable="false"
-    class="absolute bottom-[6vh] left-[calc(50%+12vw)] md:left-[calc(50%+14vw)] z-20 h-[42vh] md:h-[54vh] w-auto max-w-none pointer-events-none"
-    style:transform="translate3d({coords.current.x * 50}px, {coords.current.y *
-      18}px, 0)"
+    class="{layerBaseClasses} w-auto bottom-[8vh] sm:bottom-[6vh] left-[calc(50%+15vw)] md:left-[calc(50%+14vw)] z-20 h-[35vh] md:h-[54vh]"
+    style:transform={createParallaxMotion(50, 18)}
   />
 
   <!-- Close Trees Left: inner edge locked 18vw left of center -->
@@ -119,9 +117,8 @@
     alt=""
     aria-hidden="true"
     draggable="false"
-    class="absolute bottom-[4vh] right-[calc(50%+16vw)] md:right-[calc(50%+18vw)] z-30 h-[50vh] md:h-[66vh] w-auto max-w-none pointer-events-none"
-    style:transform="translate3d({coords.current.x * 70}px, {coords.current.y *
-      22}px, 0)"
+    class="{layerBaseClasses} bottom-[4vh] sm:bottom-[2vh] right-[calc(50%+17vw)] md:right-[calc(50%+18vw)] z-30 h-[45vh] md:h-[66vh] w-auto"
+    style:transform={createParallaxMotion(70, 22)}
   />
 
   <!-- Close Trees Right: inner edge locked 18vw right of center -->
@@ -130,8 +127,7 @@
     alt=""
     aria-hidden="true"
     draggable="false"
-    class="absolute bottom-[4vh] left-[calc(50%+16vw)] md:left-[calc(50%+18vw)] z-30 h-[50vh] md:h-[66vh] w-auto max-w-none pointer-events-none"
-    style:transform="translate3d({coords.current.x * 70}px, {coords.current.y *
-      22}px, 0)"
+    class="{layerBaseClasses} bottom-[6vh] sm:bottom-[4vh] left-[calc(50%+17vw)] md:left-[calc(50%+18vw)] z-30 h-[45vh] md:h-[66vh] w-auto"
+    style:transform={createParallaxMotion(70, 22)}
   />
 </div>
